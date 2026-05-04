@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>bp-monitor — Privacy Policy</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; max-width: 720px; margin: 48px auto; padding: 0 20px; line-height: 1.6; color: #18181b; }
+  h1 { font-size: 1.6rem; margin-bottom: 4px; }
+  h2 { font-size: 1.05rem; margin-top: 28px; }
+  p.muted { color: #6b7280; font-size: 0.9rem; margin-top: 0; }
+  ul { padding-left: 22px; }
+  a { color: #2605ef; }
+</style>
+</head>
+<body>
+<h1>bp-monitor — Privacy policy</h1>
+<p class="muted">Last updated: 2026-05-04. Operator: Chayce Hastings. Contact: chayce@cleverprofits.com.</p>
+
+<p>bp-monitor is a private, non-commercial blood pressure monitoring system operated for the personal medical care of a single family member. It is <strong>not</strong> a service offered to the public. This document describes what data the system collects, how it is used, and the limited circumstances under which it is shared.</p>
+
+<h2>What data we collect</h2>
+<ul>
+  <li>Blood pressure readings — systolic, diastolic, pulse, and the timestamp of each measurement — sourced from a consumer OMRON device connected via the Terra API.</li>
+  <li>Outbound SMS and voice-call delivery records returned by Twilio.</li>
+  <li>The two phone numbers configured to receive alert messages.</li>
+  <li>The patient's first and last name, configured by the operator for inclusion in clinical reports printed for the patient's neurologist.</li>
+</ul>
+
+<h2>How we use this data</h2>
+<ul>
+  <li>Reading data is stored in a private Neon Postgres database under the operator's personal account.</li>
+  <li>When a reading exceeds an operator-configured threshold, the system sends an SMS to the configured recipients and/or places an outbound voice call alerting them.</li>
+  <li>Aggregated summaries are produced for in-person review with the patient's neurologist.</li>
+</ul>
+
+<h2>What we do not do</h2>
+<ul>
+  <li>We do not share data with any third party for marketing, advertising, or any commercial purpose.</li>
+  <li>We do not sell any data.</li>
+  <li>We do not retarget, profile, or use data to make automated decisions other than the threshold-triggered alert behavior described above.</li>
+</ul>
+
+<h2>Service providers</h2>
+<p>The system relies on three service providers, each of which receives only the data strictly required to perform its function:</p>
+<ul>
+  <li><strong>Twilio</strong> — receives outbound SMS bodies, recipient phone numbers, and voice-call TwiML at the moment of dispatch.</li>
+  <li><strong>Terra</strong> — receives the OMRON device's measurement payloads and forwards them to our webhook.</li>
+  <li><strong>Neon</strong> — hosts the Postgres database in which readings are stored.</li>
+</ul>
+<p>Each is a recognized commercial provider operating under its own published terms. The operator does not transfer data between these providers beyond what the system architecture requires.</p>
+
+<h2>Retention</h2>
+<p>Reading and alert data is retained for as long as the system is in use for the patient. The operator may delete data at any time.</p>
+
+<h2>Contact</h2>
+<p>Questions about this policy: <a href="mailto:chayce@cleverprofits.com">chayce@cleverprofits.com</a>.</p>
+
+<p><a href="./">← Back</a></p>
+</body>
+</html>
